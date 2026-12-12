@@ -356,6 +356,7 @@ watch(() => authStore.userId, async (id) => {
 // ── Navigation helpers ────────────────────────
 
 function isMainActive(item) {
+  if (item.key === 'menus') return ['menus', 'menu-new', 'menu-edit'].includes(route.name)
   if (route.name !== 'grid') return false
   if (store.adminMode === 'admin') return false
   if (store.activeCategories.length > 0) return false
@@ -380,6 +381,7 @@ function isCustomFilterActive(cf) {
 }
 
 async function selectMainItem(item) {
+  if (item.key === 'menus') { go('/menus'); return }
   activeCustomFilterId.value = null
   store.setCategories([])
   store.setFilter('')

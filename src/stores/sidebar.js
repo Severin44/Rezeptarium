@@ -13,6 +13,7 @@ export const DEFAULT_ITEMS = {
     { key: 'mine',      label: 'Meine Rezepte',  icon: 'user' },
     { key: 'saved',     label: 'Gespeicherte',   icon: 'bookmark' },
     { key: 'favorites', label: 'Favoriten',       icon: 'heart' },
+    { key: 'menus',     label: 'Menüs',           icon: 'tools-kitchen-2' },
   ],
   kapitel: [
     { key: 'category:Frühstück',    label: 'Frühstück',    icon: 'coffee' },
