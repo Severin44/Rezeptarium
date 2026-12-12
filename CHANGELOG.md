@@ -7,6 +7,15 @@ und dieses Projekt folgt sinngemäß [Semantic Versioning](https://semver.org/la
 
 ## [Unreleased]
 
+### Added
+- **Menüs** (`/menus`): Menüs für Anlässe zusammenstellen, mit Titel, Datum, Notiz für die Gäste und Titelbild. Gänge per Drag & Drop sortieren, pro Gang ein Rezept aus der Sammlung oder Freitext, optional mit Notiz. Neuer Sidebar-Eintrag „Menüs" in der Sammlung.
+- **Menü per Code teilen**: 6-stelliger Code (ohne verwechselbare Zeichen), ein-/ausschaltbar und neu generierbar. Gäste-Ansicht ohne Login unter `/m/<Code>`, Code-Eingabe unter `/m`. Gang antippen öffnet das Rezept. Grosse Schrift für Fernseher, Vollbild-Knopf, Bildschirm bleibt wach. Die Karte passt sich auf einen Bildschirm ein (zwei Spalten, dann kleinere Schrift); auf dem Handy im Hochformat wird gescrollt.
+- Geteilte Menüs zeigen eigene und öffentliche Rezepte komplett, fremde nicht-öffentliche Rezepte nur mit Namen.
+- DB-Migrationen: `migration_20_menus.sql` (`menus`, `menu_items`, Funktionen `get_shared_menu`, `save_menu_items`, `regenerate_menu_code`), `migration_21_menu_cover.sql` (Titelbild).
+
+### Security
+- Bilder im Bucket `recipe-images` können nur noch vom Uploader gelöscht werden (vorher von jedem eingeloggten User). `migration_22_storage_delete_owner.sql`.
+
 ## [1.4.0] - 2026-10-24
 
 ### Added

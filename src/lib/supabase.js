@@ -616,3 +616,78 @@ export async function saveSidebarSectionOrder(userId, sections) {
     .upsert(rows, { onConflict: 'user_id,section' })
   if (error) throw error
 }
+
+// ── Menüs ────────────────────────────────────
+
+export async function getMyMenus(userId) {
+  const { data, error } = await db
+    .from('menus')
+    .select('*, menu_items(count)')
+    .eq('user_id', userId)
+    .order('updated_at', { ascending: false })
+  if (error) throw error
+  return (data || []).map(m => ({ ...m, item_count: m.menu_items?.[0]?.count ?? 0 }))
+}
+
+export async function getMenu(id) {
+  const { data, error } = await db
+    .from('menus')
+    .select('*, menu_items(*)')
+    .eq('id', id)
+    .single()
+  if (error) throw error
+  data.menu_items = (data.menu_items || []).sort((a, b) => a.position - b.position)
+  return data
+}
+
+export async function createMenu(userId, fields) {
+  const { data, error } = await db
+    .from('menus')
+    .insert({ user_id: userId, ...fields })
+    .select()
+    .single()
+  if (error) throw error
+  return data
+}
+
+export async function updateMenu(id, fields) {
+  const { data, error } = await db
+    .from('menus')
+    .update({ ...fields, updated_at: new Date().toISOString() })
+    .eq('id', id)
+    .select()
+    .single()
+  if (error) throw error
+  return data
+}
+
+export async function deleteMenu(id) {
+  const { error } = await db.from('menus').delete().eq('id', id)
+  if (error) throw error
+}
+
+// Ersetzt alle Gänge eines Menüs in einer Transaktion (DB-Funktion).
+export async function saveMenuItems(menuId, items) {
+  const payload = items.map(i => ({
+    course: i.course || '',
+    recipe_id: i.recipe_id || '',
+    title: i.title || '',
+    note: i.note || '',
+  }))
+  const { error } = await db.rpc('save_menu_items', { p_menu_id: menuId, p_items: payload })
+  if (error) throw error
+}
+
+export async function regenerateMenuCode(menuId) {
+  const { data, error } = await db.rpc('regenerate_menu_code', { p_menu_id: menuId })
+  if (error) throw error
+  return data
+}
+
+// Öffentlich (auch ohne Login): liefert null, wenn der Code nicht
+// existiert oder das Menü nicht geteilt ist.
+export async function getSharedMenu(code) {
+  const { data, error } = await db.rpc('get_shared_menu', { p_code: code })
+  if (error) throw error
+  return data
+}

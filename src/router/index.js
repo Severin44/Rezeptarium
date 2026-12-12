@@ -19,6 +19,10 @@ import FollowingView from '../views/app/FollowingView.vue'
 import FriendsView from '../views/app/FriendsView.vue'
 import UserSearchView from '../views/app/UserSearchView.vue'
 import SidebarEditView from '../views/app/SidebarEditView.vue'
+import MenusView from '../views/app/MenusView.vue'
+import MenuEditView from '../views/app/MenuEditView.vue'
+import MenuCodeView from '../views/menu/MenuCodeView.vue'
+import MenuPublicView from '../views/menu/MenuPublicView.vue'
 
 const routes = [
   { path: '/login', name: 'login', component: LoginView, meta: { public: true } },
@@ -27,6 +31,10 @@ const routes = [
   { path: '/auth/callback', name: 'auth-callback', component: CallbackView, meta: { public: true } },
   { path: '/forgot-password', name: 'forgot-password', component: ResetRequestView, meta: { public: true } },
   { path: '/reset-password', name: 'reset-password', component: ResetPasswordView, meta: { public: true } },
+
+  // Geteilte Menüs: ohne Login erreichbar (Gäste, Fernseher, HomeView)
+  { path: '/m', name: 'menu-code', component: MenuCodeView, meta: { public: true } },
+  { path: '/m/:code', name: 'menu-public', component: MenuPublicView, meta: { public: true } },
 
   { path: '/', name: 'grid', component: GridView, meta: { requiresAuth: true } },
   { path: '/recipe/:id', name: 'detail', component: DetailView, meta: { requiresAuth: true } },
@@ -37,6 +45,9 @@ const routes = [
   { path: '/friends', name: 'friends', component: FriendsView, meta: { requiresAuth: true } },
   { path: '/users', name: 'users', component: UserSearchView, meta: { requiresAuth: true } },
   { path: '/sidebar/edit', name: 'sidebar-edit', component: SidebarEditView, meta: { requiresAuth: true } },
+  { path: '/menus', name: 'menus', component: MenusView, meta: { requiresAuth: true } },
+  { path: '/menus/new', name: 'menu-new', component: MenuEditView, meta: { requiresAuth: true } },
+  { path: '/menus/:id', name: 'menu-edit', component: MenuEditView, meta: { requiresAuth: true } },
   { path: '/profile/edit', name: 'profile-edit', component: ProfileEditView, meta: { requiresAuth: true } },
   { path: '/profile/:username', name: 'profile', component: ProfileView, meta: { requiresAuth: true } },
   { path: '/admin/quotes', name: 'admin-quotes', component: QuotesAdminView, meta: { requiresAuth: true, requiresAdmin: true } },
