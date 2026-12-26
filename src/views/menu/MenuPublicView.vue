@@ -144,10 +144,13 @@ async function toggleFullscreen() {
 
 // ── Menükarte passt auf einen Bildschirm ─────
 // Ab Tablet-/TV-Breite: ist die Karte höher als der Bildschirm, zuerst
-// zwei Spalten, dann Schrift schrittweise verkleinern (bis 55 %).
+// einspaltig schrittweise verkleinern (ab 4 Gängen bis 75 %, sonst bis
+// 55 %). Reicht das nicht: zwei Spalten, wieder ab voller Grösse.
 // Auf dem Handy im Hochformat bleibt es einspaltig und scrollt.
 const stageEl = ref(null)
 const FIT_MIN_WIDTH = 700
+const FIT_MIN_SCALE = 0.55
+const FIT_MIN_SCALE_ONE_COL = 0.75 // ab 4 Gängen
 let fitFrame = 0
 
 function fitToScreen() {
@@ -158,13 +161,20 @@ function fitToScreen() {
   if (state.value !== 'ready' || activeItem.value || window.innerWidth < FIT_MIN_WIDTH) return
 
   const overflows = () => el.scrollHeight > window.innerHeight + 1
-  if (!overflows()) return
-  if ((menu.value?.items?.length || 0) > 1) el.classList.add('two-cols')
-  let scale = 1
-  while (overflows() && scale > 0.55) {
-    scale = Math.round((scale - 0.05) * 100) / 100
-    el.style.setProperty('--menu-scale', String(scale))
+  const shrinkTo = (min) => {
+    let scale = 1
+    el.style.setProperty('--menu-scale', '1')
+    while (overflows() && scale > min) {
+      scale = Math.round((scale - 0.05) * 100) / 100
+      el.style.setProperty('--menu-scale', String(scale))
+    }
+    return !overflows()
   }
+
+  const count = menu.value?.items?.length || 0
+  if (shrinkTo(count > 3 ? FIT_MIN_SCALE_ONE_COL : FIT_MIN_SCALE) || count < 2) return
+  el.classList.add('two-cols')
+  shrinkTo(FIT_MIN_SCALE)
 }
 function scheduleFit() {
   cancelAnimationFrame(fitFrame)

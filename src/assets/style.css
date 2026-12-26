@@ -1548,6 +1548,13 @@ body { background: var(--bg); color: var(--text); font-family: 'Lato', sans-seri
 .menu-course-note { font-family: 'EB Garamond', serif; font-style: italic; color: var(--muted); font-size: calc(clamp(13px, 1vw, 20px) * var(--menu-scale)); }
 .menu-course-hint { font-size: calc(clamp(11px, .75vw, 14px) * var(--menu-scale)); color: var(--primary-dark); display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; opacity: .8; }
 .menu-stage-footer { margin-top: calc(clamp(28px, 6vh, 64px) * var(--menu-scale)); font-family: 'Playfair Display', serif; color: var(--muted); font-size: 13px; }
+/* Ab Tablet-/TV-Breite muss die Karte auf einen Bildschirm passen:
+   flacheres Titelbild und weniger Rand, damit die Schrift gross bleibt. */
+@media (min-width: 700px) {
+  .menu-stage { padding-top: calc(clamp(20px, 4vh, 72px) * var(--menu-scale)); padding-bottom: calc(clamp(16px, 3vh, 72px) * var(--menu-scale)); }
+  .menu-sheet-cover { height: calc(clamp(110px, 20vh, 420px) * var(--menu-scale)); margin-bottom: clamp(12px, 2vh, 36px); }
+  .menu-stage-footer { margin-top: calc(clamp(12px, 3vh, 64px) * var(--menu-scale)); }
+}
 
 .menu-recipe { max-width: 1100px; margin: 0 auto; }
 .menu-back { font-size: clamp(14px, 1.4vw, 20px); }
