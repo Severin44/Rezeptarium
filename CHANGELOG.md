@@ -7,6 +7,8 @@ und dieses Projekt folgt sinngemäß [Semantic Versioning](https://semver.org/la
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-26
+
 ### Added
 - **Menüs** (`/menus`): Menüs für Anlässe zusammenstellen, mit Titel, Datum, Notiz für die Gäste und Titelbild. Gänge per Drag & Drop sortieren, pro Gang ein Rezept aus der Sammlung oder Freitext, optional mit Notiz. Neuer Sidebar-Eintrag „Menüs" in der Sammlung.
 - **Menü per Code teilen**: 6-stelliger Code (ohne verwechselbare Zeichen), ein-/ausschaltbar und neu generierbar. Gäste-Ansicht ohne Login unter `/m/<Code>`, Code-Eingabe unter `/m`. Gang antippen öffnet das Rezept. Grosse Schrift für Fernseher, Vollbild-Knopf, Bildschirm bleibt wach. Die Karte passt sich auf einen Bildschirm ein (zwei Spalten, dann kleinere Schrift); auf dem Handy im Hochformat wird gescrollt.
