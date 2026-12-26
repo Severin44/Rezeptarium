@@ -7,6 +7,12 @@ und dieses Projekt folgt sinngemäß [Semantic Versioning](https://semver.org/la
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-26
+
+### Changed
+- Menü-Gästeansicht: Gänge stehen wenn möglich untereinander. Bis 3 Gänge wird zuerst die Karte verkleinert, ab 4 Gängen erst ab 75 % auf zwei Spalten gewechselt.
+- Menü-Gästeansicht ab Tablet-Breite: flacheres Titelbild und weniger Rand, dadurch grössere Schrift. Das Handy im Hochformat bleibt unverändert.
+
 ## [1.5.0] - 2026-12-26
 
 ### Added
