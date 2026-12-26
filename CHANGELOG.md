@@ -15,6 +15,7 @@ und dieses Projekt folgt sinngemäß [Semantic Versioning](https://semver.org/la
 
 ### Security
 - Bilder im Bucket `recipe-images` können nur noch vom Uploader gelöscht werden (vorher von jedem eingeloggten User). `migration_22_storage_delete_owner.sql`.
+- User können am eigenen Profil nur noch Name, Bio, Bild und Farbe ändern. Vorher liess sich über die API auch der Admin-Status selbst setzen. `migration_23_profiles_update_columns.sql`.
 
 ## [1.4.0] - 2026-10-24
 
